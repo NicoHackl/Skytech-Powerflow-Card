@@ -9,6 +9,10 @@ Kategorien: `Hinzugefügt`, `Geändert`, `Veraltet`, `Entfernt`, `Behoben`, `Sic
 Einträge werden aus **Nutzersicht** formuliert — was sich für den Anwender ändert, nicht welche
 Datei angefasst wurde.
 
+## EVMS-Vorbereitung — 06.12.2026
+
+- Vertrag: Wallboxen des HEMS kommen jetzt mit `class: wallbox` und `power_kind: watt`. Die Karte zeigt sie wie bisher als regelbaren Verbraucher an; keine Änderung an der Karte nötig. Gemeinsam mit SkytechHEMS (D-073).
+
 ## EVMS-Vorbereitung — 21.10.2026
 
 - Dokumentation und HEMS-Vertragskopie für additive Watt-Ladeziele abgeglichen.
