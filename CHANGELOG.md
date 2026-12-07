@@ -11,6 +11,7 @@ Datei angefasst wurde.
 
 ## EVMS-Vorbereitung — 07.12.2026
 
+- **Entfernt:** Leistungsart Ampere. Das HEMS liefert seit D-074 nur noch Watt-Geräte; ein Gerät mit der früheren Art „ampere“ zeigt die Leistung aus dem HEMS-Status statt einer eigenen Umrechnung. **Zusammen mit SkytechHEMS aktualisieren.**
 - Vertrag: `power_kind: ampere` ist veraltet und entfällt mit dem Ampere-Modus des HEMS (HEMS D-074). Die Karte wertet ihn bis dahin unverändert aus.
 
 ## EVMS-Vorbereitung — 06.12.2026

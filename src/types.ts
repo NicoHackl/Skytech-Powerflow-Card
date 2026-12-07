@@ -19,7 +19,7 @@ export type BatteryPowerSign = 'positiv_laden' | 'positiv_entladen'
     Wert autoritativ; die Karte leitet ihn NICHT aus `class` ab, weil dieselbe
     Klasse verschiedene Varianten haben kann. */
 export type PowerKind =
-  | 'watt' | 'ampere' | 'binary_static' | 'battery_split' | 'battery_signed'
+  | 'watt' | 'binary_static' | 'battery_split' | 'battery_signed'
 
 export interface Anzeige {
   titel?: string
@@ -106,7 +106,7 @@ export interface Device {
   switch_entity?: string
   power_actual_entity?: string
   static_power_w?: number | null
-  /** L1, L2, L3. Ein leerer Eintrag heißt: 230 V annehmen. */
+  /** Seit HEMS D-074 immer leer bzw. 3; nur noch zur Kompatibilität im Datensatz. */
   voltage_entities?: string[]
   phases_entity?: string
   phases_fallback?: number

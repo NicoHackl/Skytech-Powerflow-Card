@@ -15,9 +15,6 @@ export interface Aufloesung {
 
 export const UNBEKANNT: Aufloesung = { wert: null, quelle: 'unbekannt' }
 
-/** Angenommene Spannung je Phase, wenn kein Spannungssensor gesetzt ist. */
-export const STANDARD_SPANNUNG_V = 230
-
 const UNGUELTIGE_ZUSTAENDE = new Set(['unavailable', 'unknown', 'none', ''])
 
 /** Ein Zustand gilt als gültig, wenn er sich in eine ENDLICHE Zahl wandeln
@@ -73,9 +70,6 @@ function direktWert(hass: Hass | null, device: Device): Aufloesung {
     case 'watt':
       return direkt(zahl(hass, device.power_entity))
 
-    case 'ampere':
-      return direkt(ampere(hass, device))
-
     case 'binary_static':
       return binaerStatisch(hass, device)
 
@@ -95,34 +89,9 @@ function direktWert(hass: Hass | null, device: Device): Aufloesung {
     default:
       // Ein unbekannter power_kind ist kein Fehler: der Vertrag erlaubt
       // additive Erweiterungen, und die Karte ignoriert, was sie nicht kennt.
+      // Auch das frühere `ampere` (HEMS D-074 entfallen) landet hier.
       return UNBEKANNT
   }
-}
-
-/** Ampere × Summe der Phasenspannungen.
-
-    Je fehlender oder ungültiger Spannung gilt 230 V, begrenzt auf die
-    Phasenzahl. Diese steht in `phases_entity`; ist sie leer, unbrauchbar
-    oder kein Wert aus {1, 3}, gilt `phases_fallback`. */
-function ampere(hass: Hass | null, device: Device): number | null {
-  const strom = zahl(hass, device.power_entity)
-  if (strom === null) return null
-
-  const phasen = phasenZahl(hass, device)
-  const spannungen = device.voltage_entities ?? []
-  let summe = 0
-  for (let index = 0; index < phasen; index += 1) {
-    const gemessen = zahl(hass, spannungen[index])
-    summe += gemessen === null || gemessen <= 0 ? STANDARD_SPANNUNG_V : gemessen
-  }
-  return strom * summe
-}
-
-export function phasenZahl(hass: Hass | null, device: Device): number {
-  const gemeldet = zahl(hass, device.phases_entity)
-  if (gemeldet === 1 || gemeldet === 3) return gemeldet
-  const rueckfall = device.phases_fallback
-  return rueckfall === 1 || rueckfall === 3 ? rueckfall : 3
 }
 
 /** Schalter `on` → `power_actual_entity`, sonst `static_power_w`.

@@ -33,7 +33,6 @@ dieselbe Klasse kann verschiedene Varianten haben. Umsetzung in
 | `power_kind` | Herleitung |
 |---|---|
 | `watt` | Zustand von `power_entity` direkt |
-| `ampere` | `power_entity` [A] × Summe der belegten `voltage_entities`, je fehlender Spannung 230 V, begrenzt auf die Phasenzahl |
 | `binary_static` | Schalter `on` → `power_actual_entity`, sonst `static_power_w`; Schalter `off` → `0` |
 | `battery_split` | `charge_power_entity` − `discharge_power_entity` |
 | `battery_signed` | `power_entity`, bei `power_sign: positiv_entladen` mit −1 multipliziert |
