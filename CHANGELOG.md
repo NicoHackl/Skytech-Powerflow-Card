@@ -9,6 +9,10 @@ Kategorien: `Hinzugefügt`, `Geändert`, `Veraltet`, `Entfernt`, `Behoben`, `Sic
 Einträge werden aus **Nutzersicht** formuliert — was sich für den Anwender ändert, nicht welche
 Datei angefasst wurde.
 
+## EVMS-Vorbereitung — 07.12.2026
+
+- Vertrag: `power_kind: ampere` ist veraltet und entfällt mit dem Ampere-Modus des HEMS (HEMS D-074). Die Karte wertet ihn bis dahin unverändert aus.
+
 ## EVMS-Vorbereitung — 06.12.2026
 
 - Vertrag: Wallboxen des HEMS kommen jetzt mit `class: wallbox` und `power_kind: watt`. Die Karte zeigt sie wie bisher als regelbaren Verbraucher an; keine Änderung an der Karte nötig. Gemeinsam mit SkytechHEMS (D-073).
