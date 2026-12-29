@@ -25,6 +25,11 @@ Datei angefasst wurde.
 
 ## [Unveröffentlicht]
 
+### Geändert
+
+- Skytech X prüft jeden Stand auf `dev/dev` mit `scripts/check.sh` und schiebt grüne nach `dev/main`; nach `main`
+  übernimmt sie nur der Repo-Besitzer. Der Test-Workflow auf GitHub entfällt, der Release-Workflow bleibt.
+
 ### Dokumentation — 20.10.2026
 
 - Grundsatz der Skytech-Projekte in `contract/README.md` ergänzt: Jede Einheit, die anderen über

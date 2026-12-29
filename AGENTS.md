@@ -20,10 +20,12 @@ Wenn `docs/` dieser Datei widerspricht, ist `docs/` falsch und wird korrigiert �
 
 ## Eiserne Regeln (nicht verhandelbar)
 
-1. **Git:** Commit und Push erfolgen ausschließlich im Branch `claude/main` — nie direkt auf
-   `main`. Existiert der Branch weder lokal noch remote, wird er beim ersten Arbeitspaket neu
+1. **Git:** Commit und Push erfolgen ausschließlich im Branch `dev/dev` — nie direkt auf
+   `dev/main` oder `main`. Existiert der Branch weder lokal noch remote, wird er beim ersten Arbeitspaket neu
    angelegt, nicht auf einen anderen Branch ausgewichen. Nach jeder abgeschlossenen Aufgabe wird
-   committet und gepusht. Details: [docs/git-workflow.md](docs/git-workflow.md).
+   committet und gepusht. Danach prüft Skytech X den Stand und schiebt ihn bei Grün nach `dev/main`.
+   Nach `main` kommt ein Stand nur durch den Repo-Besitzer, nie durch einen Agenten. Details:
+   [docs/git-workflow.md](docs/git-workflow.md).
 2. **Sprache Code:** Variablen, Funktionen, Klassen, Dateinamen **englisch**.
 3. **Sprache Text:** Kommentare, Commit-Messages, Log-Meldungen, UI-Texte, Labels und
    User-Hinweise **deutsch**.
@@ -110,11 +112,13 @@ Wenn `docs/` dieser Datei widerspricht, ist `docs/` falsch und wird korrigiert �
 | Zweck | Befehl |
 |---|---|
 | Abhängigkeiten installieren | `npm ci` |
-| Tests | `npm test` |
+| Tests | `npm test && npm run build && test "$(find dist -type f)" = dist/skytech-power-flow-card.js` |
 | Linting / Formatierung | `npm run typecheck` |
 | Build | `npm run build` |
 
-Vor jedem Commit müssen Tests und Linting fehlerfrei durchlaufen.
+Vor jedem Commit läuft `bash scripts/check.sh` fehlerfrei durch. Es liest Installation, Linting und Tests aus
+dieser Tabelle; Skytech X ruft dasselbe Skript auf. Zu den Tests gehört der Build: HACS liefert genau eine
+Datei aus (D-005).
 
 ## Wo steht was
 
@@ -147,7 +151,8 @@ passende Datei lesen, statt zu raten:
 3. Implementieren, Tests und Linting laufen lassen.
 4. Changelog- und Doku-Einträge im selben Arbeitspaket nachziehen.
    Betrifft die Änderung eine Gegenstelle: Vertrag unter `contract/` in beiden Repos nachziehen (Regel 13).
-5. Committen und pushen auf `claude/main`.
+5. Committen und pushen auf `dev/dev`. Grüne Stände schiebt Skytech X nach
+   `dev/main`; dort stehen sie für den Repo-Besitzer zur Freigabe nach `main` bereit.
 6. Neue Grundsatzentscheidung? → Eintrag in
    [docs/design-entscheidungen.md](docs/design-entscheidungen.md), ausführlich als ADR unter
    [docs/adr/](docs/adr/).
