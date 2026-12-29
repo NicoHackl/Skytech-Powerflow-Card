@@ -10,6 +10,11 @@ Lovelace-Karte für Home Assistant, die den Leistungsfluss im Haus zeichnet — 
 
 Tech-Stack: TypeScript (strict), Lit, Vite
 
+<!-- vorlage:basis:start -->
+> Abschnitte zwischen `<!-- vorlage:…:start -->` und `<!-- vorlage:…:end -->` stammen aus der
+> Vorlage (Git-Template) und werden per Vorlagen-Abgleich gepflegt. Allgemeine Änderungen daran gehören
+> in die Vorlage, nicht nur in dieses Repo. Alles außerhalb gehört dem Repo. Siehe `.skytech/vorlage.json`.
+
 ## Präzedenz bei Widersprüchen
 
 1. **Direkte Anweisung des Users im Gespräch** — schlägt alles.
@@ -20,11 +25,12 @@ Wenn `docs/` dieser Datei widerspricht, ist `docs/` falsch und wird korrigiert �
 
 ## Eiserne Regeln (nicht verhandelbar)
 
-1. **Git:** Commit und Push erfolgen ausschließlich im Branch `dev/dev` — nie direkt auf
-   `dev/main` oder `main`. Existiert der Branch weder lokal noch remote, wird er beim ersten Arbeitspaket neu
-   angelegt, nicht auf einen anderen Branch ausgewichen. Nach jeder abgeschlossenen Aufgabe wird
-   committet und gepusht. Danach prüft Skytech X den Stand und schiebt ihn bei Grün nach `dev/main`.
-   Nach `main` kommt ein Stand nur durch den Repo-Besitzer, nie durch einen Agenten. Details:
+1. **Git:** Commit und Push erfolgen ausschließlich im Arbeitsbranch `dev/dev` — nie
+   direkt auf `dev/main` oder `main`. Existiert der Branch weder lokal noch remote, wird er beim
+   ersten Arbeitspaket neu angelegt, nicht auf einen anderen Branch ausgewichen. Nach jeder
+   abgeschlossenen Aufgabe wird committet und gepusht. Danach prüft Skytech X den Stand mit allen
+   Tests und schiebt ihn bei Grün selbst nach `dev/main`. Nach `main` kommt ein Stand nur durch den
+   Repo-Besitzer (Knopf in Skytech X oder Merge auf GitHub) — nie durch einen Agenten. Details:
    [docs/git-workflow.md](docs/git-workflow.md).
 2. **Sprache Code:** Variablen, Funktionen, Klassen, Dateinamen **englisch**.
 3. **Sprache Text:** Kommentare, Commit-Messages, Log-Meldungen, UI-Texte, Labels und
@@ -38,18 +44,20 @@ Wenn `docs/` dieser Datei widerspricht, ist `docs/` falsch und wird korrigiert �
    [docs/konfiguration.md](docs/konfiguration.md).
 7. **Nicht raten:** Ist eine Anforderung unklar, wird gefragt statt geraten. Getroffene Annahmen
    werden explizit genannt.
-8. **Oberfläche:** Dieses Projekt ist keine Single-Page-Anwendung, sondern **ein einzelnes
-   Web-Component**, das im Home-Assistant-Frontend läuft. Der Stack ist deshalb
-   TypeScript (`strict`) + [Lit](https://lit.dev) + Vite, gebündelt zu **einer** Datei
-   `dist/skytech-power-flow-card.js` (D-005). **Keine** weitere UI-Bibliothek, keine
-   Diagrammbibliothek, kein CSS-Framework, kein State- oder Data-Fetching-Paket. **Keine externen
-   Laufzeitabhängigkeiten und keine externen Assets** — keine Schriftart, kein Bild, kein
-   CDN-Aufruf; Symbole kommen über das HA-eigene `<ha-icon>`. Einzige Laufzeitabhängigkeit ist
-   `lit`. Keine Literalfarbe außerhalb der Token-Definition, keine gestaltenden Inline-Styles —
-   berechnete Geometrie (Pfade, Strichbreiten, Positionen) ist davon ausgenommen. Vor der ersten
-   Zeile Code [docs/architektur.md](docs/architektur.md),
-   [docs/design-system.md](docs/design-system.md) und [docs/nutzertexte.md](docs/nutzertexte.md)
-   lesen.
+8. **Oberfläche:** Web-Oberflächen folgen dem festgelegten Stack und Design-System — React +
+   TypeScript (`strict`) + Vite, `tokens.css` + `components.css` als **unveränderte** Kopien der
+   Vorlage, projekteigene Klassen ausschließlich in `app.css` und nur mit Tokens, eigenes Icon-Set.
+   **Keine** UI-Bibliothek, kein CSS-Framework, kein State- oder Data-Fetching-Paket, keine
+   Literalfarben und keine gestaltenden Inline-Styles. In der Seitenleiste stehen Einstellungen
+   links unten; ausschließlich deren Unterseiten öffnen sich am Desktop darüber und im mobilen
+   „Mehr“-Dialog darunter. Der ganze Eintrag ist anklickbar und trägt keinen Aufklapppfeil.
+   Er führt zur ersten Einstellungsseite; der Zweig ist ausschließlich auf Einstellungsrouten geöffnet.
+   Jede Web-Seitenleiste zeigt oben und unten den Produktnamen mit Markenmarkierung, auch ohne
+   Einstellungsziele. Oben steht eine Kurzbeschreibung (1–3 Wörter), unten nur bei tatsächlicher
+   Funktion ein Zusatztext; Links entstehen ausschließlich für vorhandene Ziele.
+   Vor der ersten Zeile Frontend-Code
+   docs/frontend.md, [docs/design-system.md](docs/design-system.md) und
+   [docs/nutzertexte.md](docs/nutzertexte.md) lesen.
 9. **Datum und Uhrzeit:** Datumsangaben ausnahmslos als `TT.MM.JJJJ` (z. B. `13.08.2026`).
    Uhrzeiten ausnahmslos in Berliner Zeit (`Europe/Berlin`, Sommer- wie Winterzeit) als `hh:mm`,
    bei Bedarf auf die Sekunde genau als `hh:mm:ss`. **Nie** ein Zeitzonen-Kürzel oder einen Offset
@@ -61,13 +69,21 @@ Wenn `docs/` dieser Datei widerspricht, ist `docs/` falsch und wird korrigiert �
    dürfen intern abweichen; bei der Ausgabe an den User wird nach Berliner Zeit in dieses Format
    umgesetzt. Wie viel davon überhaupt angezeigt wird, regelt Regel 12 und
    [docs/nutzertexte.md](docs/nutzertexte.md).
-10. **Designsprache:** Es gibt zwei festgelegte, **einen Default gibt es nicht**, und geraten wird
+10. **Designsprache:** Es gibt fünf festgelegte, **einen Default gibt es nicht**, und geraten wird
     nie:
     - **FCR** (`data-design="fcr"`) — Vereinsfarben des FC Ruderting — für Aufgaben und Projekte
       mit Bezug zum **FC Ruderting**.
     - **Home Assistant** (`data-design="ha"`) — Weiß bzw. Schwarz je nach Hell-/Dunkel-Modus,
       Akzentfarbe **`#18BCF2`** an Stelle des Rots — für Aufgaben und Projekte mit Bezug zu
       **Home Assistant**.
+    - **Skytech** (`data-design="skytech"`) — Markenblau `#007ACC` (hell) / `#3AA0E8` (dunkel) —
+      für Web-Oberflächen der **Skytech**-Projekte.
+    - **Skytech-X** (`data-design="skytech-x"`) — Blau des X-Zeichens `#18BCF2` mit Orange
+      `#F24E18` als einzelner Kontrastfarbe, grauer Grund wie die übrigen Sprachen, dazu die Form
+      der Oberfläche von Skytech X — für Web-Oberflächen, die wie **Skytech X** aussehen
+      sollen, wenn der User das so festlegt.
+    - **Skytech iOS** (`skytech-ios`) — dieselbe Markenfarbe als natives SwiftUI-Theme, ohne
+      `data-design` — für **iOS-Apps** der Skytech-Projekte.
 
     Für **jedes andere Projekt** und immer dann, wenn die Zuordnung nicht zweifelsfrei ist, wird
     die Farbwahl **erfragt, bevor die erste Zeile Oberfläche entsteht**. Die Frage entfällt nur,
@@ -77,13 +93,10 @@ Wenn `docs/` dieser Datei widerspricht, ist `docs/` falsch und wird korrigiert �
     entschiedene Designsprache soll unfertig aussehen, nicht nach einem fremden Projekt.
     Für dieses Projekt gilt: **Home Assistant — Akzent `#18BCF2` (`data-design="ha"`)**.
     Details: [docs/design-system.md](docs/design-system.md).
-11. **Hell und Dunkel:** Die Karte bringt **keinen eigenen Umschalter** mit — sie sitzt in einem
-    fremden Dashboard, und ein zweiter Schalter neben dem von Home Assistant wäre eine zweite
-    Wahrheit (D-006). Stattdessen baut sie ausschließlich auf den Theme-Variablen von Home
-    Assistant auf (`--card-background-color`, `--primary-text-color`, `--secondary-text-color`,
-    `--divider-color`, `--ha-card-border-radius`, `--energy-*`) und folgt damit jedem Theme in
-    beiden Modi. Jede Variable bekommt einen Rückfallwert für Themes, die sie nicht setzen.
-    Beide Modi sind zu prüfen, dazu mindestens ein Theme mit abweichenden `--energy-*`-Farben.
+11. **Hell und Dunkel:** Jede Oberfläche bietet einen sichtbaren Schalter zwischen Hell- und
+    Dunkel-Modus. Beide Modi sind vollständig ausgestaltet — kein Modus ist ein nachträglich
+    invertierter Notbehelf. Die Wahl bleibt über Neuladen hinweg erhalten, die Voreinstellung
+    kommt vom Betriebssystem.
 12. **Nur zeigen, was den Nutzer betrifft:** Eine Vorgabe an die Umsetzung ist **kein
     Anzeigetext**. Was der Nutzer sieht, beantwortet eine Frage, die er hat — alles andere gehört
     ins Log. Nie sichtbar sind deshalb: Zeitzonen und Offsets (Regel 9), HTTP-Statuscodes,
@@ -96,16 +109,71 @@ Wenn `docs/` dieser Datei widerspricht, ist `docs/` falsch und wird korrigiert �
     reparieren. Muss Technisches in einer Oberfläche doch erreichbar sein (Support,
     Administration), steht es aufgeklappt oder auf einer eigenen Seite, nie in der Hauptzeile.
     Details und Beispiele: [docs/nutzertexte.md](docs/nutzertexte.md).
+13. **Keine KI-Accounts als Contributor:** Weder Commits noch Pull Requests tragen einen
+    `Co-Authored-By`-Trailer, ein „Generated with"-Zeichen oder sonst eine Namensnennung von
+    Claude, Codex, Gemini, Copilot oder einem anderen KI-Account. Auch Git-Autor und -Committer
+    sind der Mensch hinter dem Repo: `NicoHackl <113907470+NicoHackl@users.noreply.github.com>`. Eine Voreinstellung des Werkzeugs, die eine solche Zeile
+    anhängt, wird überstimmt.
+14. **Lizenz und Unterstützung:** Jedes Repo hat eine `LICENSE` (MIT, Standard dieser Vorlage) im
+    Wurzelverzeichnis, und die `README.md` nennt sie im Abschnitt „Lizenz". Dieselbe `README.md`
+    verlinkt im Abschnitt „Unterstützen" den BuyMeACoffee-Link. Fehlt eines von beidem, ist das
+    Repo nicht fertig eingerichtet.
+15. **Lokal = Skytech X:** Die Befehle in der Tabelle „Befehle" sind die **einzige** Definition der
+    Prüfung. Skytech X führt genau diese Befehle aus — keine zweite, abweichende Befehlsliste in
+    `.github/workflows/`. Vor jedem Push läuft die **vollständige** Prüfung lokal, nicht nur der
+    gerade betroffene Test. Eine rote Prüfung nach dem Push hat Vorrang vor jeder neuen Aufgabe
+    und wird in der Reihenfolge behoben: Ursache finden, **lokal nachstellen**, beheben, erneut
+    pushen. Details: [docs/test-strategie.md](docs/test-strategie.md).
+16. **Projektübergreifende Verträge:** Hat das Projekt eine Schnittstelle zu einem anderen Repo,
+    steht sie in `contract/contract_<master-besitzer>_<gegenstelle>/` mit einem Index in
+    `contract/README.md`. Der Besitzer des Masters (bei HTTP-Schnittstellen die OpenAPI-Datei) steht
+    im Namen vorn und wird zuerst geändert; die Kopie in der Gegenstelle liegt unter demselben
+    relativen Pfad, bleibt **wortgleich** und wird im **selben Arbeitspaket** nachgezogen. Änderungen
+    innerhalb einer Version bleiben additiv. Projekte ohne solche Schnittstelle führen keinen
+    `contract/`-Ordner.
+<!-- vorlage:basis:end -->
 
-13. **Projektübergreifende Verträge:** Schnittstellen zu anderen Skytech-Projekten stehen in
-   [`contract/`](contract/README.md) — dort gilt die Struktur `contract/contract_<projektpaar>/`.
-   Wer eine solche Schnittstelle ändert (Felder, Entitäten, Topics, Services, Semantik), liest
-   zuerst `contract/README.md` und den betreffenden Vertrag und zieht **beide Kopien** (dieses
-   Repo und die Gegenstelle, gleicher relativer Pfad, wortgleich) im **selben Arbeitspaket**
-   nach, samt Changelog-Eintrag in beiden Repos. Lokale Doku verlinkt den Vertrag, statt die
-   gemeinsamen Felder abweichend zu beschreiben. Ein Plan oder eine Doku-Änderung allein
-   implementiert keine Schnittstelle — der Status im Vertrag (implementiert / Grenze / Entwurf)
-   wird gepflegt. Ist die Gegenstelle nicht ausgecheckt oder unklar: fragen, nicht raten.
+## Projektspezifische Ergänzungen zu den eisernen Regeln
+
+Diese Ergänzungen gehören dem Repo und stehen bewusst außerhalb des Vorlagenblocks.
+
+- **Statt Regel 8 (Oberfläche):** Dieses Projekt ist keine Single-Page-Anwendung, sondern **ein einzelnes
+  Web-Component**, das im Home-Assistant-Frontend läuft. Der Stack ist deshalb
+  TypeScript (`strict`) + [Lit](https://lit.dev) + Vite, gebündelt zu **einer** Datei
+  `dist/skytech-power-flow-card.js` (D-005). **Keine** weitere UI-Bibliothek, keine
+  Diagrammbibliothek, kein CSS-Framework, kein State- oder Data-Fetching-Paket. **Keine externen
+  Laufzeitabhängigkeiten und keine externen Assets** — keine Schriftart, kein Bild, kein
+  CDN-Aufruf; Symbole kommen über das HA-eigene `<ha-icon>`. Einzige Laufzeitabhängigkeit ist
+  `lit`. Keine Literalfarbe außerhalb der Token-Definition, keine gestaltenden Inline-Styles —
+  berechnete Geometrie (Pfade, Strichbreiten, Positionen) ist davon ausgenommen. Vor der ersten
+  Zeile Code [docs/architektur.md](docs/architektur.md),
+  [docs/design-system.md](docs/design-system.md) und [docs/nutzertexte.md](docs/nutzertexte.md)
+  lesen.
+- **Statt Regel 11 (Hell und Dunkel):** Die Karte bringt **keinen eigenen Umschalter** mit — sie sitzt in einem
+  fremden Dashboard, und ein zweiter Schalter neben dem von Home Assistant wäre eine zweite
+  Wahrheit (D-006). Stattdessen baut sie ausschließlich auf den Theme-Variablen von Home
+  Assistant auf (`--card-background-color`, `--primary-text-color`, `--secondary-text-color`,
+  `--divider-color`, `--ha-card-border-radius`, `--energy-*`) und folgt damit jedem Theme in
+  beiden Modi. Jede Variable bekommt einen Rückfallwert für Themes, die sie nicht setzen.
+  Beide Modi sind zu prüfen, dazu mindestens ein Theme mit abweichenden `--energy-*`-Farben.
+- **Zu Regel 16 (Projektübergreifende Verträge):** Der vorhandene Ordner `contract/contract_powerflow_card_hems/` folgt der Form
+  `contract/contract_<projektpaar>/` und bleibt so benannt, weil die Kopie im HEMS wortgleich bleiben muss.
+
+<!-- vorlage:profil:web:start -->
+### Profil web
+
+- Die festgelegten Webtechnologien und das vorhandene Design-System weiterverwenden. Fachlogik und Berechtigungsentscheidungen bleiben bei der zuständigen Backendgrenze.
+- Echte Interaktionsregressionen verwenden, wenn Zustand oder Bedienverhalten betroffen sind. Statische Komponentenprüfungen nicht als Browserabnahme ausgeben.
+- Testskripte finden Testdateien per Muster, etwa vitest oder node --test ohne Dateiliste. Führt ein Skript Testdateien einzeln auf, gleicht ein eigener Test jede Testdatei des Projekts mit dem Skript ab und schlägt bei fehlenden Einträgen fehl. So bleibt keine neue oder vergessene Testdatei unbemerkt außen vor.
+- Hell-/Dunkelmodus, schmale Darstellung, Tastaturbedienung sowie Lade-/Fehler-/Leerzustände berücksichtigen. Fremde Inhalte nur über sichere Textdarstellung ausgeben.
+<!-- vorlage:profil:web:end -->
+
+<!-- vorlage:profil:home-assistant:start -->
+### Profil home-assistant
+
+- Für Oberflächen mit Home-Assistant-Bezug gilt die ausdrücklich gewählte Home-Assistant-Designsprache mit Markenakzent #18BCF2. Eine andere Projektzuordnung wird nicht geraten.
+- Integration, Add-on und Frontendkarte sind unterschiedliche Produktarten. Den vorhandenen jeweils eigenen Versions-/Veröffentlichungsweg verwenden; neue Store- oder Releaseaktionen nicht aus einem Regelprofil ableiten.
+<!-- vorlage:profil:home-assistant:end -->
 
 ## Befehle
 
@@ -119,6 +187,24 @@ Wenn `docs/` dieser Datei widerspricht, ist `docs/` falsch und wird korrigiert �
 Vor jedem Commit läuft `bash scripts/check.sh` fehlerfrei durch. Es liest Installation, Linting und Tests aus
 dieser Tabelle; Skytech X ruft dasselbe Skript auf. Zu den Tests gehört der Build: HACS liefert genau eine
 Datei aus (D-005).
+
+<!-- vorlage:basis:pruefung:start -->
+### Prüfung durch Skytech X
+
+Skytech X prüft jedes Repo mit genau einem Befehl: `bash scripts/check.sh` — diese Norm gilt
+für alle Projekte, eigene Prüfskripte daneben werden nicht aufgerufen.
+
+- **Umgebung:** abgeschotteter Benutzer `_skytechcheck`, `CI=1`, eigenes `HOME`,
+  `PATH=/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin`, Netzzugriff ja,
+  **keine Geheimnisse**. Tests, die Zugangsdaten brauchen, überspringen sich ohne sie.
+- **Zeitlimit:** 30 Minuten für Installation, Linting und Tests zusammen.
+- **Befehle nur in der Tabelle oben pflegen** — nicht im Skript, nicht in der Prüfung selbst.
+- **Nie systemweit installieren:** Python mit uv
+  (`UV_PYTHON_DOWNLOADS=never uv sync --frozen --python 3.13`, danach `uv run --frozen …`) oder mit
+  eigenem venv (`python3.12 -m venv --clear .venv && .venv/bin/pip install …`; `--clear`, weil
+  eine `.venv` aus einem früheren Lauf einem anderen Benutzer gehören kann). `.venv/` steht in
+  `.gitignore`. Den Interpreter liefert die Prüfumgebung; geladen wird keiner.
+<!-- vorlage:basis:pruefung:end -->
 
 ## Wo steht was
 
@@ -150,7 +236,7 @@ passende Datei lesen, statt zu raten:
    Doku beschriebene Funktion sei tatsächlich implementiert.
 3. Implementieren, Tests und Linting laufen lassen.
 4. Changelog- und Doku-Einträge im selben Arbeitspaket nachziehen.
-   Betrifft die Änderung eine Gegenstelle: Vertrag unter `contract/` in beiden Repos nachziehen (Regel 13).
+   Betrifft die Änderung eine Gegenstelle: Vertrag unter `contract/` in beiden Repos nachziehen (Regel 16).
 5. Committen und pushen auf `dev/dev`. Grüne Stände schiebt Skytech X nach
    `dev/main`; dort stehen sie für den Repo-Besitzer zur Freigabe nach `main` bereit.
 6. Neue Grundsatzentscheidung? → Eintrag in

@@ -9,6 +9,11 @@ Kategorien: `Hinzugefügt`, `Geändert`, `Veraltet`, `Entfernt`, `Behoben`, `Sic
 Einträge werden aus **Nutzersicht** formuliert — was sich für den Anwender ändert, nicht welche
 Datei angefasst wurde.
 
+## Anbindung an die Vorlage — 29.12.2026
+
+- **Geändert:** Das Repo ist an die Vorlage (Git-Template) angebunden: `.skytech/vorlage.json` und Vorlagenblöcke in `AGENTS.md`.
+- **Hinzugefügt:** `skytech-product.json` beschreibt das Produkt für die Überwachung durch Skytech X: Update-Entität, geprüfte Entitäten und Protokollfilter.
+
 ## EVMS-Vorbereitung — 07.12.2026
 
 - **Entfernt:** Leistungsart Ampere. Das HEMS liefert seit D-074 nur noch Watt-Geräte; ein Gerät mit der früheren Art „ampere“ zeigt die Leistung aus dem HEMS-Status statt einer eigenen Umrechnung. **Zusammen mit SkytechHEMS aktualisieren.**

@@ -1,0 +1,16 @@
+{
+  "vertrag": 1,
+  "name": "skytech-power-flow-card",
+  "typ": "hacs",
+  "repo": "NicoHackl/Skytech-Powerflow-Card",
+  "update": {
+    "art": "ha",
+    "entity": "update.skytech_power_flow_card_update"
+  },
+  "ha": {
+    "entitaeten": [
+      "update.skytech_power_flow_card_update"
+    ],
+    "logFilter": "skytech-power-flow-card"
+  }
+}
