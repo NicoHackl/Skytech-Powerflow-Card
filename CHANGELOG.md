@@ -9,7 +9,51 @@ Kategorien: `Hinzugefügt`, `Geändert`, `Veraltet`, `Entfernt`, `Behoben`, `Sic
 Einträge werden aus **Nutzersicht** formuliert — was sich für den Anwender ändert, nicht welche
 Datei angefasst wurde.
 
+## Anbindung an die Vorlage — 29.12.2026
+
+- **Geändert:** Das Repo ist an die Vorlage (Git-Template) angebunden: `.skytech/vorlage.json` und Vorlagenblöcke in `AGENTS.md`.
+- **Hinzugefügt:** `skytech-product.json` beschreibt das Produkt für die Überwachung durch Skytech X: Update-Entität, geprüfte Entitäten und Protokollfilter.
+
+## EVMS-Vorbereitung — 07.12.2026
+
+- **Entfernt:** Leistungsart Ampere. Das HEMS liefert seit D-074 nur noch Watt-Geräte; ein Gerät mit der früheren Art „ampere“ zeigt die Leistung aus dem HEMS-Status statt einer eigenen Umrechnung. **Zusammen mit SkytechHEMS aktualisieren.**
+- Vertrag: `power_kind: ampere` ist veraltet und entfällt mit dem Ampere-Modus des HEMS (HEMS D-074). Die Karte wertet ihn bis dahin unverändert aus.
+
+## EVMS-Vorbereitung — 06.12.2026
+
+- Vertrag: Wallboxen des HEMS kommen jetzt mit `class: wallbox` und `power_kind: watt`. Die Karte zeigt sie wie bisher als regelbaren Verbraucher an; keine Änderung an der Karte nötig. Gemeinsam mit SkytechHEMS (D-073).
+
+## EVMS-Vorbereitung — 21.10.2026
+
+- Dokumentation und HEMS-Vertragskopie für additive Watt-Ladeziele abgeglichen.
+  Laufzeit unverändert; gemeinsames Arbeitspaket EVMS-P0/P1.
+
 ## [Unveröffentlicht]
+
+### Geändert
+
+- Skytech X prüft jeden Stand auf `dev/dev` mit `scripts/check.sh` und schiebt grüne nach `dev/main`; nach `main`
+  übernimmt sie nur der Repo-Besitzer. Der Test-Workflow auf GitHub entfällt, der Release-Workflow bleibt.
+
+### Dokumentation — 20.10.2026
+
+- Grundsatz der Skytech-Projekte in `contract/README.md` ergänzt: Jede Einheit, die anderen über
+  Home Assistant etwas mitteilt, veröffentlicht dafür genau eine Entität
+  `sensor.<einheit>_schnittstelle`. Die Flow-Card-Sensoren `sensor.skytech_hems_flow_config` und `sensor.skytech_hems_flow_status` sind als Ausnahme dokumentiert und bleiben unverändert; für die Karte ändert sich nichts.
+
+### Dokumentation — 12.10.2026
+
+- Kartenvertrag an den Anlagenstand angepasst: Der Batterieknoten ist für einen Speicher gedacht,
+  den das HEMS nicht regelt. Ein vom HEMS geregelter Speicher – in der Referenzanlage inzwischen
+  auch der E3DC (HEMS D-063) – erscheint als Gerät. Das Beispiel mit selbstregelndem E3DC bleibt
+  als Beispiel gekennzeichnet stehen. Keine Änderung an Feldern oder Verhalten.
+
+### Dokumentation — 06.10.2026
+
+- Gemeinsame Contract-Ablage mit einem Ordner je Projektpaar und aktualisierten Verweisen.
+- Vertragskopien auf den HEMS-Dokumentationsstand zu Zwang und frei wählbaren Icon-Sätzen abgeglichen.
+- Regel zur Pflege projektübergreifender Verträge in `AGENTS.md` verankert, damit KI-Assistenten sie automatisch beachten.
+
 
 ### Behoben
 

@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'vitest'
 import {
-  batterieLeistung, geraeteLeistung, netzLeistung, pvLeistung, STANDARD_SPANNUNG_V,
+  batterieLeistung, geraeteLeistung, netzLeistung, pvLeistung,
 } from '../src/power'
 import type { Device, FlowStatus, Hass, HassEntity } from '../src/types'
 
@@ -28,41 +28,10 @@ describe('watt', () => {
   })
 })
 
-describe('ampere', () => {
-  const wallbox = (teil: Partial<Device> = {}) => geraet({
-    power_kind: 'ampere', power_entity: 'sensor.strom',
-    voltage_entities: ['sensor.l1', 'sensor.l2', 'sensor.l3'],
-    phases_entity: 'input_number.phasen', phases_fallback: 3, ...teil,
-  })
-
-  test('ampere rechnet mit drei Phasen und Spannungssensoren', () => {
-    const wert = geraeteLeistung(hass({
-      'sensor.strom': '10', 'input_number.phasen': '3',
-      'sensor.l1': '230', 'sensor.l2': '231', 'sensor.l3': '229',
-    }), wallbox(), null)
-    expect(wert.wert).toBe(10 * (230 + 231 + 229))
-  })
-
-  test('ampere nimmt 230 V an, wenn kein Spannungssensor gesetzt ist', () => {
-    const wert = geraeteLeistung(hass({
-      'sensor.strom': '16', 'input_number.phasen': '3',
-    }), wallbox({ voltage_entities: ['', '', ''] }), null)
-    expect(wert.wert).toBe(16 * 3 * STANDARD_SPANNUNG_V)
-  })
-
-  test('ampere rechnet bei einer Phase nur mit der ersten Spannung', () => {
-    const wert = geraeteLeistung(hass({
-      'sensor.strom': '16', 'input_number.phasen': '1',
-      'sensor.l1': '235', 'sensor.l2': '235', 'sensor.l3': '235',
-    }), wallbox(), null)
-    expect(wert.wert).toBe(16 * 235)
-  })
-
-  test('ampere fällt auf phases_fallback zurück, wenn phases_entity ungültig ist', () => {
-    const wert = geraeteLeistung(hass({
-      'sensor.strom': '10', 'input_number.phasen': 'unavailable',
-    }), wallbox({ voltage_entities: ['', '', ''], phases_fallback: 1 }), null)
-    expect(wert.wert).toBe(10 * STANDARD_SPANNUNG_V)
+describe('ampere (entfallen, HEMS D-074)', () => {
+  test('früheres ampere gilt als unbekannte Art und nutzt den Statuswert', () => {
+    const geraet_ = geraet({ power_kind: 'ampere' as Device['power_kind'], power_entity: 'sensor.strom' })
+    expect(geraeteLeistung(hass({ 'sensor.strom': '10' }), geraet_, null).quelle).toBe('unbekannt')
   })
 })
 
